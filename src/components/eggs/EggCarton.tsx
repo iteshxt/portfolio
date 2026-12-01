@@ -4,7 +4,7 @@ import { useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, ty
 import { ArrowRight } from "@/components/icons";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { markEgg } from "@/lib/eggs";
-import { printResume } from "@/lib/resume";
+import { openResume } from "@/lib/resume";
 import { scrollToElement } from "@/lib/motion";
 import { play } from "@/lib/sound";
 import { useUI } from "@/store/ui";
@@ -164,7 +164,7 @@ export function EggCarton({ nowSlot }: { nowSlot: ReactNode }) {
       }
       case "print":
         markEgg("print");
-        printResume();
+        openResume();
         break;
     }
   }

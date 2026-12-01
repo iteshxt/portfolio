@@ -3851,6 +3851,14 @@ html[data-custom-cursor] :is(input, textarea, [contenteditable="true"]) {
     display: block !important;
   }
 }
+.print-resume-page {
+  position: relative;
+  width: 210mm;
+}
+/* The PDF's links, over the same words, so a page saved from the print dialog keeps them. */
+.print-resume-page a {
+  position: absolute;
+}
 .print-resume img {
   display: block;
   /* The PDF's own page, edge to edge; a hair short of 297 mm so rounding never adds a blank page. */

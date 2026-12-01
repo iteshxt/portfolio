@@ -59,7 +59,7 @@ function help(): TermLine[] {
     line("  ls [projects]     look around"),
     line("  open <name>       go somewhere: arcee, work, contact, github…"),
     line("  cat resume        the short version"),
-    line("  print             print the resume (the real PDF)"),
+    line("  print             open the resume PDF to print or save"),
     line("  now               what he's pushing right now"),
     line("  theme light|dark  switch the theme (peeling is more fun)"),
     line("  sound on|off      ui sounds"),
@@ -126,7 +126,7 @@ export function runCommand(raw: string, ctx: TermContext): TermResult {
       return { lines: [line(arg ? `cat: ${arg}: no such file` : "cat: cat what? try `cat resume`", "error")] };
 
     case "print":
-      return { lines: [line("opening the print dialog: one page, no fluff…", "muted")], action: { type: "print" }, delay: 400 };
+      return { lines: [line("opening the resume PDF: one page, no fluff…", "muted")], action: { type: "print" }, delay: 400 };
 
     case "open": {
       if (!arg) return { lines: [line(`usage: open <${OPEN_TARGETS.join("|")}>`, "muted")] };
