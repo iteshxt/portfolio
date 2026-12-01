@@ -3,9 +3,10 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { useTransitionGo } from "@/components/transition/TransitionProvider";
 import { filterNav, NAV_ITEMS, type NavItem } from "@/content/nav";
-import { ArrowRight } from "@/components/icons";
+import { ArrowDown, ArrowRight } from "@/components/icons";
 import { cn } from "@/lib/cn";
 import { isTypingTarget } from "@/lib/motion";
+import { downloadResume } from "@/lib/resume";
 import { play } from "@/lib/sound";
 import { preloadArcee } from "./LazyOverlays";
 import { useUI } from "@/store/ui";
@@ -21,21 +22,24 @@ const TONE: Record<string, string> = {
   Chat: "bg-sunflower text-[#4A3A00]",
   Contact: "bg-tomato text-[#2A0700]",
   Home: "bg-paper text-ink",
+  Resume: "bg-paper text-ink",
 };
 
 /** The two rings around the pill: star projects close in, the other pages further out. */
 const RINGS = { star: { radius: 118, step: 55, span: 110 }, page: { radius: 215, step: 30, span: 150 } };
 
 function placeOnRings(items: NavItem[]) {
+  // A download (the resume) sits on the pages' ring.
+  const ringOf = (item: NavItem) => (item.kind === "star" ? "star" : "page");
   const counts = { star: 0, page: 0 };
-  for (const item of items) counts[item.kind]++;
+  for (const item of items) counts[ringOf(item)]++;
   const seen = { star: 0, page: 0 };
   return items.map((item) => {
-    const ring = RINGS[item.kind];
-    const n = counts[item.kind];
-    const k = seen[item.kind]++;
+    const ring = RINGS[ringOf(item)];
+    const n = counts[ringOf(item)];
+    const k = seen[ringOf(item)]++;
     const span = Math.min(ring.span, ring.step * (n - 1));
-    return { angle: n < 2 ? 0 : -span / 2 + (span * k) / (n - 1), radius: ring.radius, order: k + (item.kind === "page" ? 1 : 0) };
+    return { angle: n < 2 ? 0 : -span / 2 + (span * k) / (n - 1), radius: ring.radius, order: k + (ringOf(item) === "page" ? 1 : 0) };
   });
 }
 
@@ -128,6 +132,7 @@ export function NavBar() {
     setOpen(false);
     setQuery("");
     setActive(0);
+    if (item.kind === "file") return downloadResume();
     go(item.href, {
       label: item.label,
       origin: r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined,
@@ -207,7 +212,11 @@ export function NavBar() {
               >
                 <span aria-hidden="true" className="flex items-center gap-1.5">
                   {item.label}
-                  <ArrowRight className="nav-word-arrow text-[0.7em] opacity-70" />
+                  {item.kind === "file" ? (
+                    <ArrowDown className="nav-word-arrow text-[0.7em] opacity-70" />
+                  ) : (
+                    <ArrowRight className="nav-word-arrow text-[0.7em] opacity-70" />
+                  )}
                 </span>
               </li>
             ))}

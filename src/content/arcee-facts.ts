@@ -9,6 +9,10 @@ export const ARCEE_FACTS: { title: string; text: string }[] = [
     text: "The best way to reach Itesh is email at mail.iteshxt@gmail.com. He's also on LinkedIn (linkedin.com/in/iteshxt), GitHub (github.com/iteshxt) and X (@iteshxt). Visitors can write him a postcard on the Contact page, or leave a message through Arcee: Arcee drafts it, the visitor checks it and presses Send, and it lands in his inbox. For availability, roles or rates, ask him directly.",
   },
   {
+    title: "Itesh's resume",
+    text: "Itesh's resume is a one-page PDF. Download it at https://iteshxt.me/Itesh_Singh_Tomar_Resume.pdf, from the Resume sticker in the footer of every page, or from the Resume stamp on the Contact page. Pressing Ctrl + P (or Cmd + P on a Mac) on any page prints it.",
+  },
+  {
     title: "About this website",
     text: "iteshxt.me is built with Next.js, React, TypeScript and Tailwind CSS, hosted on Vercel, and designed by Itesh. Its look is die-cut stickers on a cutting mat. Peeling the top-right corner like a sticker switches between light and dark. Every page has its own idea: Work is a shipping manifest, each case study is an opened case file, About is a laptop lid covered in stickers, DiaLabs is a lab notebook whose pages turn as you scroll, and Contact is a postcard you can actually send.",
   },

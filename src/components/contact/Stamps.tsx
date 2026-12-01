@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowUpRight, Check, Copy, Mail, Spark } from "@/components/icons";
+import { ArrowDown, ArrowUpRight, Check, Copy, Mail, Spark } from "@/components/icons";
 import { SITE } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { RESUME_FILE, RESUME_PATH } from "@/lib/resume";
 import { useFlick } from "@/lib/flick";
 import { useUI } from "@/store/ui";
 
@@ -26,10 +27,18 @@ function StampFace({ tone, label, name, note, icon }: Omit<StampProps, "tilt" | 
   );
 }
 
-function LinkStamp({ href, ...p }: StampProps & { href: string }) {
+function LinkStamp({ href, download, ...p }: StampProps & { href: string; download?: string }) {
   const ref = useFlick<HTMLAnchorElement>();
   return (
-    <a ref={ref} href={href} target="_blank" rel="noreferrer" data-cursor={p.name} data-animate="slap" style={{ "--d": `${p.i * 80}ms`, rotate: `${p.tilt}deg` } as CSSProperties} className="stamp-wrap flex">
+    <a
+      ref={ref}
+      href={href}
+      {...(download ? { download } : { target: "_blank", rel: "noreferrer" })}
+      data-cursor={download ? "Download" : p.name}
+      data-animate="slap"
+      style={{ "--d": `${p.i * 80}ms`, rotate: `${p.tilt}deg` } as CSSProperties}
+      className="stamp-wrap flex"
+    >
       <StampFace {...p} />
     </a>
   );
@@ -37,8 +46,8 @@ function LinkStamp({ href, ...p }: StampProps & { href: string }) {
 
 /**
  * The other ways in, as perforated postage stamps (docs/design.md §2.14): email
- * (tap to copy), LinkedIn, GitHub, X, and Arcee (opens the chat). They flick
- * when the cursor knocks them.
+ * (tap to copy), LinkedIn, GitHub, X, Arcee (opens the chat), and the resume (downloads
+ * the PDF). They flick when the cursor knocks them.
  */
 export function Stamps() {
   const [copied, setCopied] = useState(false);
@@ -91,6 +100,19 @@ export function Stamps() {
         >
           <StampFace tone="bg-violet text-white" label="Express" name="Arcee" note="Tell the chatbot; it passes it on." icon={<Spark className="text-[14px]" />} />
         </button>
+      </li>
+      <li className="col-span-2">
+        <LinkStamp
+          i={5}
+          href={RESUME_PATH}
+          download={RESUME_FILE}
+          tone="bg-paper text-ink"
+          tilt={-1.2}
+          label="Paperwork"
+          name="Resume"
+          note="One page, as a PDF. Or press Ctrl + P on any page."
+          icon={<ArrowDown className="text-[14px]" />}
+        />
       </li>
       <li className="col-span-2 sr-only">
         <a href={`mailto:${SITE.email}`}>

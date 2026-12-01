@@ -1,9 +1,10 @@
 import { cacheLife } from "next/cache";
 import { Suspense, type CSSProperties } from "react";
-import { ArrowUpRight } from "@/components/icons";
+import { ArrowDown, ArrowUpRight } from "@/components/icons";
 import { Sticker, type StickerTone } from "@/components/ui/Sticker";
 import { Wordmark } from "@/components/ui/LogoMark";
 import { SITE } from "@/content/site";
+import { RESUME_FILE, RESUME_PATH } from "@/lib/resume";
 import { BackToTop } from "./BackToTop";
 import { NowBuilding } from "./NowBuilding";
 import { TransitionLink } from "@/components/transition/TransitionLink";
@@ -19,6 +20,8 @@ const LINKS: { label: string; href: string; tone: StickerTone }[] = [
   { label: "LinkedIn", href: SITE.socials.linkedin, tone: "lavender" },
   { label: "GitHub", href: SITE.socials.github, tone: "sunflower" },
   { label: "X", href: SITE.socials.x, tone: "tomato" },
+  // Recruiters: the PDF, saved under its own name.
+  { label: "Resume", href: RESUME_PATH, tone: "paper" },
 ];
 
 /**
@@ -49,9 +52,11 @@ export async function Footer() {
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                  download={link.href === RESUME_PATH ? RESUME_FILE : undefined}
+                  data-cursor={link.href === RESUME_PATH ? "PDF" : undefined}
                 >
                   <Sticker tone={link.tone} className="text-[16px] font-semibold">
-                    {link.label} <ArrowUpRight className="text-[13px]" />
+                    {link.label} {link.href === RESUME_PATH ? <ArrowDown className="text-[13px]" /> : <ArrowUpRight className="text-[13px]" />}
                   </Sticker>
                 </a>
               </li>

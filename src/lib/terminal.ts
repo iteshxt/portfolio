@@ -19,6 +19,7 @@ export type TermAction =
   | { type: "clear" }
   | { type: "close" }
   | { type: "print" }
+  | { type: "download" }
   | { type: "scuba" };
 
 export type TermResult = { lines: TermLine[]; action?: TermAction; delay?: number };
@@ -46,7 +47,7 @@ const LINKS: Record<string, string> = {
   x: SITE.socials.x,
 };
 
-export const OPEN_TARGETS = [...Object.keys(PAGES), ...Object.keys(LINKS)];
+export const OPEN_TARGETS = [...Object.keys(PAGES), ...Object.keys(LINKS), "resume"];
 export const COMMANDS = ["help", "whoami", "ls", "open", "cat", "print", "now", "theme", "sound", "date", "echo", "clear", "exit"];
 
 const line = (text: string, tone?: TermLine["tone"]): TermLine => ({ text, tone });
@@ -58,7 +59,7 @@ function help(): TermLine[] {
     line("  ls [projects]     look around"),
     line("  open <name>       go somewhere: arcee, work, contact, github…"),
     line("  cat resume        the short version"),
-    line("  print             the printable version"),
+    line("  print             print the resume (the real PDF)"),
     line("  now               what he's pushing right now"),
     line("  theme light|dark  switch the theme (peeling is more fun)"),
     line("  sound on|off      ui sounds"),
@@ -131,6 +132,7 @@ export function runCommand(raw: string, ctx: TermContext): TermResult {
       if (!arg) return { lines: [line(`usage: open <${OPEN_TARGETS.join("|")}>`, "muted")] };
       if (PAGES[arg]) return { lines: [line(`opening ${PAGES[arg].label}…`, "muted")], action: { type: "navigate", ...PAGES[arg] }, delay: 300 };
       if (LINKS[arg]) return { lines: [line(`opening ${arg} in a new tab…`, "muted")], action: { type: "external", href: LINKS[arg] } };
+      if (arg === "resume" || arg === "resume.pdf" || arg === "cv") return { lines: [line("downloading Itesh_Singh_Tomar_Resume.pdf…", "muted")], action: { type: "download" } };
       return { lines: [line(`open: ${arg}: not found. try one of: ${OPEN_TARGETS.join(", ")}`, "error")] };
     }
 

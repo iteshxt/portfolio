@@ -5,6 +5,7 @@ import { Close } from "@/components/icons";
 import { useTransitionGo } from "@/components/transition/TransitionProvider";
 import { cn } from "@/lib/cn";
 import { foundEgg, markEgg } from "@/lib/eggs";
+import { downloadResume, printResume } from "@/lib/resume";
 import { play } from "@/lib/sound";
 import { complete, runCommand, type TermAction, type TermLine } from "@/lib/terminal";
 import { useUI } from "@/store/ui";
@@ -80,7 +81,11 @@ export function Terminal({ now }: { now: { repo: string; message: string } | nul
         break;
       case "print":
         setOpen(false);
-        window.setTimeout(() => window.print(), 300);
+        markEgg("print");
+        window.setTimeout(printResume, 300);
+        break;
+      case "download":
+        downloadResume();
         break;
       case "scuba":
         window.dispatchEvent(new Event("egg:scuba"));

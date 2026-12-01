@@ -2,8 +2,14 @@ import { describe, expect, it } from "vitest";
 import { filterNav, NAV_ITEMS } from "./nav";
 
 describe("filterNav", () => {
-  it("returns everything for an empty query", () => {
-    expect(filterNav(NAV_ITEMS, "  ")).toHaveLength(NAV_ITEMS.length);
+  it("returns every page for an empty query, but not downloads", () => {
+    expect(filterNav(NAV_ITEMS, "  ")).toHaveLength(NAV_ITEMS.filter((i) => i.kind !== "file").length);
+    expect(filterNav(NAV_ITEMS, "").map((i) => i.label)).not.toContain("Resume");
+  });
+
+  it("offers the resume when someone searches for it", () => {
+    expect(filterNav(NAV_ITEMS, "resume").map((i) => i.label)).toEqual(["Resume"]);
+    expect(filterNav(NAV_ITEMS, "cv").map((i) => i.label)).toEqual(["Resume"]);
   });
 
   it("matches day completions, night completions and page names", () => {

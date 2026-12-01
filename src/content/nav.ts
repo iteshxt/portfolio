@@ -7,7 +7,8 @@
 export type NavItem = {
   href: string;
   label: string;
-  kind: "star" | "page";
+  /** "file": a download, not a page; it only shows when someone searches for it. */
+  kind: "star" | "page" | "file";
   day: string;
   night: string;
 };
@@ -22,12 +23,13 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/arcee", label: "Chat", kind: "page", day: "ask Arcee anything", night: "the chatbot" },
   { href: "/contact", label: "Contact", kind: "page", day: "how to say hi", night: "the inbox" },
   { href: "/", label: "Home", kind: "page", day: "the start", night: "the start" },
+  { href: "/Itesh_Singh_Tomar_Resume.pdf", label: "Resume", kind: "file", day: "download the PDF", night: "cv download" },
 ];
 
 /** Case-insensitive match on either completion or the page name. */
 export function filterNav(items: NavItem[], query: string): NavItem[] {
   const q = query.trim().toLowerCase().replace(/^show\s*me\s*/, "");
-  if (!q) return items;
+  if (!q) return items.filter((item) => item.kind !== "file");
   return items.filter((item) =>
     [item.day, item.night, item.label].some((text) => text.toLowerCase().includes(q)),
   );

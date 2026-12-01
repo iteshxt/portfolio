@@ -4,6 +4,7 @@ import { DIALABS_SITE, DIALABS_URL, RELEASES, TEAM_NOTE } from "@/content/dialab
 import { ACHIEVEMENTS, CERTIFICATES, EDUCATION, EXPERIENCE, PRINCIPLES, SKILLS } from "@/content/profile";
 import { ARCHIVE_PROJECTS, STAR_PROJECTS, type Project } from "@/content/projects";
 import { SITE } from "@/content/site";
+import { RESUME_PATH } from "@/lib/resume";
 
 /**
  * Arcee's knowledge: chunks built straight from the site's content files
@@ -167,6 +168,7 @@ export function buildCorpus(): Chunk[] {
 export function allowedUrls(): Set<string> {
   const urls = new Set<string>([
     "https://iteshxt.me",
+    `https://iteshxt.me${RESUME_PATH}`,
     SITE.socials.github,
     SITE.socials.linkedin,
     SITE.socials.x,
