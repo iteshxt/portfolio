@@ -66,7 +66,7 @@ src/
     work/                ProjectCard, StickerCard, FeaturedStack, MediaFrame
     three/               Scene, ArceeOrb, PatentStamp, ChatBubble, StickerPlane
     arcee/               ArceePanel, Message, StickerReply, ActionChip
-    eggs/                Terminal, ScubaCat, TabTitle, NightOwl (3am), PrintResume
+    eggs/                Terminal, ScubaCat, TabTitle, NightOwl (3am); print/PrintResume (Ctrl+P and the print view of the PDF)
     icons/               custom icon components
   content/
     site.ts              identity, contact channels, socials
@@ -272,7 +272,7 @@ ArceePanel (useChat, AI SDK)
 | Terminal | `Terminal` overlay toggled with `` ` `` / `~` (ignored inside inputs). A command registry in `lib/terminal.ts` (`help`, `whoami`, `ls projects`, `open <slug>`, `cat resume`, `theme light|dark` (`shift` still works), `sound on|off`, `sudo hire itesh`, `rm -rf /`, `now`, `clear`, `exit`), with history (↑/↓) and tab completion |
 | Tab title | `TabTitle` swaps `document.title` on `visibilitychange` and restores it on return |
 | 3am mode | The bootstrap script sets `data-owl` and forces dark; `QuietEggs` shows the "Why are you awake?" toast |
-| Print to resume | `PrintResume` lives in the root layout as `hidden print:block`; the rest of the app is `print:hidden`. One A4 page, ink on white, from the `content/` data |
+| Print to resume (2026-12-02) | Itesh's own PDF, `public/Itesh_Singh_Tomar_Resume.pdf`, is the one resume (`lib/resume.ts`). Ctrl/⌘+P is caught by `PrintResume` (root layout) and prints the PDF itself: it loads in a 1 px hidden iframe whose window prints, then focus returns to the page; Safari, or any browser that refuses, opens the PDF in a new tab. The terminal's `print` and the print egg do the same. Printing from the browser's menu can't be redirected to a file, so the print stylesheet hides the app and shows `public/resume-print.svg` (the PDF's page as vector SVG via `pdftocairo -svg`, ~50 KB compressed, loaded at idle or on `beforeprint`) edge to edge on a margin-less A4 page. Downloads (`download` attribute, saved as `Itesh_Singh_Tomar_Resume.pdf`): the footer's Resume sticker, the Contact page's Resume stamp, the navigator (a `file` item shown only when searched: "resume", "cv") and `open resume` in the terminal; Arcee knows the link. Replacing the resume: swap the PDF and regenerate the SVG. |
 | 404 | `app/not-found.tsx` with its own headline pair and a link home |
 | Currently building | `lib/github.ts`, inside a `'use cache'` function with `cacheLife({ revalidate: 600 })`: finds the most recently pushed public repo (`GET /users/iteshxt/repos?sort=pushed`), takes the newest push from its activity feed (`GET /repos/{repo}/activity?activity_type=push`, real time), then fetches that commit's message (first line, max 80 characters). If that fails it falls back to `GET /users/iteshxt/events/public` (which can lag by days, and isn't strictly newest-first, so the newest `PushEvent` is picked by time). A rejected `GITHUB_TOKEN` (401/403) is retried without it. Rendered by `NowBuilding`; on failure the footer receipt links to GitHub and the compact one renders nothing |
 

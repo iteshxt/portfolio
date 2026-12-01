@@ -131,7 +131,7 @@ From a full audit of all 49 repos in `iteshxt` and `DiaLabs` (Nov 2026). Facts c
 
 ### 5.7 Contact channels
 
-Email (mail.iteshxt@gmail.com), LinkedIn (/in/iteshxt), GitHub (iteshxt), X (@iteshxt), resume (print view and PDF), and a message through Arcee. The phone number stays off the site unless Itesh asks for it.
+Email (mail.iteshxt@gmail.com), LinkedIn (/in/iteshxt), GitHub (iteshxt), X (@iteshxt), resume (a PDF: download from the footer on every page, the Contact page, the navigator or the terminal, or print it with Ctrl/⌘+P), and a message through Arcee. The phone number stays off the site unless Itesh asks for it.
 
 ## 6. Feature requirements
 
@@ -182,7 +182,7 @@ The name only; it's a separate thing from the Arcee agent project.
 | Hidden terminal | `~` / backtick key, or `terminal` in the nav bar | A terminal overlay with commands like `help`, `whoami`, `ls projects`, `cat resume`, `sudo hire itesh`, `shift night`, `rm -rf /` (refused with attitude), `exit` |
 | Tab title | Visitor switches tabs | The title changes to something like "come back (╥﹏╥)" and resets on return |
 | 3am mode | Visitor's local time is 02:00–04:59 | Night shift forced on with a note: "why are you awake? same." and a few extra jokes |
-| Print to resume | Printing any page | Prints a clean, one-page resume instead of the site |
+| Print to resume | Printing any page (Ctrl/⌘+P) | Prints Itesh's actual one-page resume PDF instead of the site |
 | 404 | Unknown URL | "The model hallucinated this page." with a way back |
 | Currently building | Always visible in the footer/terminal | Latest public push from GitHub: repo, commit message, time ago |
 
@@ -204,7 +204,7 @@ The name only; it's a separate thing from the Arcee agent project.
 
 Intro loader + peel → hero ("Hi, I'm Itesh." and "I build agents, train models and ship products." with the nouns as stickers), with a one-line "right now" summary, "See the work" / "Ask Arcee" buttons, the latest GitHub push and a handwritten "peel here" pointing at the corner → short who-he-is statement → star projects (Arcee first), each with its real artwork animated → archive teaser (every sticker links to the live project or its code) → DiaLabs teaser → experience snapshot → contact CTA → footer with the "currently building" feed.
 
-No CV material on the home page (decided 2026-11-13): no degree, scores, availability badge, location or local time anywhere on the site. Background lives on the about page and in the print resume.
+No CV material on the home page (decided 2026-11-13): no degree, scores, availability badge, location or local time anywhere on the site. Background lives on the about page and in the resume PDF.
 
 ### 7.2 Star case studies (`/work/arcee`, `/work/patentiq`, `/work/diachat`)
 

@@ -60,7 +60,7 @@ Detail that used to live in the night shift hides under small stickers now: e.g.
 - **DiaLabs:** a violet band that grows from an inset rounded sticker to full width on scroll (`GrowIn`); releases are peelable stickers.
 - **Experience:** rows with a link to the full story.
 - **Contact:** ink block (dark surface at night): "Got something *worth building*?", copy-email button, "Or leave Arcee a message", channel rows with scribble underlines.
-- **Footer:** compact, on a faded mat: the wordmark (sticker "i" + tesh) on a tilted ink sticker, then "*Ships, mostly on time.*" (no name: the badge already says it), link stickers (straight), the latest push as a torn receipt, "© {year} iteshxt" and back to top. No colophon.
+- **Footer:** compact, on a faded mat: the wordmark (sticker "i" + tesh) on a tilted ink sticker, then "*Ships, mostly on time.*" (no name: the badge already says it), link stickers (straight: Email, LinkedIn, GitHub, X, and a white Resume sticker with a ↓ that downloads the PDF), the latest push as a torn receipt, "© {year} iteshxt" and back to top. No colophon.
 
 ### 2.8 Arcee
 
@@ -109,7 +109,7 @@ The folder from the work page, open, in the project's own colours (each page wea
 
 - **Hero:** serif "Contact", "Write me a *postcard*." and one line on what to write about.
 - **The postcard:** a real postcard, tilted a touch. Left half: "Your message" written on ruled lines in handwriting (Caveat). Right half: a faint ITESH AIRMAIL postmark with wavy lines, a perforated violet "itesh · first class" stamp, and the address lines in handwriting: "To Itesh", "From", "Reply to". "Send it" posts to the leave-a-message endpoint (`via: "postcard"`, subject "A postcard from …"; honeypot and rate limit as for Arcee). On success a red SENT · ITESHXT.ME postmark thumps onto the stamp, the card slides off into the post, and "Delivered. Got it. I'll write back to …" appears with "Write another" (a blank card). Errors say so plainly and offer the email address.
-- **Or pick a stamp:** the other ways in as perforated postage stamps (dotted mask edges, an inner frame), slightly askew, flicking when knocked: Airmail (the email address, tap to copy), LinkedIn, GitHub, X, and Express: Arcee (opens the chat to leave a message).
+- **Or pick a stamp:** the other ways in as perforated postage stamps (dotted mask edges, an inner frame), slightly askew, flicking when knocked: Airmail (the email address, tap to copy), LinkedIn, GitHub, X, Express: Arcee (opens the chat to leave a message), and a wide white Paperwork: Resume stamp that downloads the PDF ("One page, as a PDF. Or press Ctrl + P on any page.").
 - No ending block: the contact page is the end; the footer follows.
 
 ### 2.15 404 (2026-11-14): the peeled sticker
