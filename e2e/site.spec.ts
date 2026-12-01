@@ -109,9 +109,9 @@ test("printing swaps the site for the resume", async ({ page }) => {
 test("recruiters can download the resume from any page", async ({ page }) => {
   await open(page, "/about");
   const chip = page.locator("footer a[download]");
-  await expect(chip).toHaveAttribute("href", "/Itesh_Singh_Tomar_Resume.pdf");
-  await expect(chip).toHaveAttribute("download", "Itesh_Singh_Tomar_Resume.pdf");
-  const pdf = await page.request.get("/Itesh_Singh_Tomar_Resume.pdf");
+  await expect(chip).toHaveAttribute("href", "/itesh-resume.pdf");
+  await expect(chip).toHaveAttribute("download", "itesh-resume.pdf");
+  const pdf = await page.request.get("/itesh-resume.pdf");
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
 });
 

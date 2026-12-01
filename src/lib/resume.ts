@@ -5,7 +5,7 @@
  * refresh the print-view copy too (public/resume-print.svg: `pdftocairo -svg <pdf>
  * public/resume-print.svg`) and the link boxes below (`pdftohtml -xml -stdout -i <pdf>`).
  */
-export const RESUME_FILE = "Itesh_Singh_Tomar_Resume.pdf";
+export const RESUME_FILE = "itesh-resume.pdf";
 export const RESUME_PATH = `/${RESUME_FILE}`;
 /** What the browser prints when printing comes from its own menu (a page can't swap in a PDF there). */
 export const RESUME_PRINT_IMAGE = "/resume-print.svg";

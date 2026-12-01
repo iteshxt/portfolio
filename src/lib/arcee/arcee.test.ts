@@ -33,6 +33,14 @@ describe("retrieve", () => {
   it("finds experience", () => {
     expect(retrieve("where did he intern? Caudal").some((h) => h.id.startsWith("exp-caudal"))).toBe(true);
   });
+
+  it("hands over the resume PDF however it's asked for (cv, resume)", () => {
+    for (const q of ["cv?", "resume", "can I get his CV"]) {
+      const text = retrieve(q).map((h) => h.text).join(" ");
+      expect(text, q).toContain("https://iteshxt.me/itesh-resume.pdf");
+    }
+    expect(retrieve("cv?").some((h) => h.title.includes("(CV)"))).toBe(true);
+  });
 });
 
 describe("guard", () => {

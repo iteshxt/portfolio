@@ -31,6 +31,8 @@ export function buildCorpus(): Chunk[] {
       `He worked as ${EXPERIENCE.map((e) => `${e.role} at ${e.company} (${e.period})`).join(" and ")}.`,
       `He co-founded DiaLabs, an open-source AI/ML lab (${DIALABS_SITE}). He's a computer science student at Lovely Professional University.`,
       `Besides the stars he has shipped ${ARCHIVE_PROJECTS.length} more projects. Email: ${SITE.email}.`,
+      // Always sent, so "cv?", "resume" or "can I get his CV" find the PDF however they're worded.
+      `His resume (CV) is a one-page PDF: https://iteshxt.me${RESUME_PATH} (also the Resume sticker in every page's footer).`,
     ].join(" "),
   });
 

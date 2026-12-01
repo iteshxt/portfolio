@@ -132,7 +132,7 @@ export function runCommand(raw: string, ctx: TermContext): TermResult {
       if (!arg) return { lines: [line(`usage: open <${OPEN_TARGETS.join("|")}>`, "muted")] };
       if (PAGES[arg]) return { lines: [line(`opening ${PAGES[arg].label}…`, "muted")], action: { type: "navigate", ...PAGES[arg] }, delay: 300 };
       if (LINKS[arg]) return { lines: [line(`opening ${arg} in a new tab…`, "muted")], action: { type: "external", href: LINKS[arg] } };
-      if (arg === "resume" || arg === "resume.pdf" || arg === "cv") return { lines: [line("downloading Itesh_Singh_Tomar_Resume.pdf…", "muted")], action: { type: "download" } };
+      if (arg === "resume" || arg === "resume.pdf" || arg === "cv") return { lines: [line("downloading itesh-resume.pdf…", "muted")], action: { type: "download" } };
       return { lines: [line(`open: ${arg}: not found. try one of: ${OPEN_TARGETS.join(", ")}`, "error")] };
     }
 

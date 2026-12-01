@@ -23,7 +23,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/arcee", label: "Chat", kind: "page", day: "ask Arcee anything", night: "the chatbot" },
   { href: "/contact", label: "Contact", kind: "page", day: "how to say hi", night: "the inbox" },
   { href: "/", label: "Home", kind: "page", day: "the start", night: "the start" },
-  { href: "/Itesh_Singh_Tomar_Resume.pdf", label: "Resume", kind: "file", day: "download the PDF", night: "cv download" },
+  { href: "/itesh-resume.pdf", label: "Resume", kind: "file", day: "download the PDF", night: "cv download" },
 ];
 
 /** Case-insensitive match on either completion or the page name. */
