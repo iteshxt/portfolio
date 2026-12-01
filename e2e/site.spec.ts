@@ -101,6 +101,18 @@ test("printing swaps the site for the resume", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
   await expect(page.locator("[data-print-resume]")).toBeVisible();
   await expect(page.locator("main").first()).toBeHidden();
+  // It's a copy of the real PDF, loaded by the time printing starts.
+  await page.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
+  await expect(page.locator("[data-print-resume] img")).toHaveAttribute("src", "/resume-print.svg");
+});
+
+test("recruiters can download the resume from any page", async ({ page }) => {
+  await open(page, "/about");
+  const chip = page.locator("footer a[download]");
+  await expect(chip).toHaveAttribute("href", "/Itesh_Singh_Tomar_Resume.pdf");
+  await expect(chip).toHaveAttribute("download", "Itesh_Singh_Tomar_Resume.pdf");
+  const pdf = await page.request.get("/Itesh_Singh_Tomar_Resume.pdf");
+  expect(pdf.headers()["content-type"]).toContain("application/pdf");
 });
 
 test("the hidden terminal answers", async ({ page, isMobile }) => {

@@ -3826,11 +3826,12 @@ html[data-custom-cursor] :is(input, textarea, [contenteditable="true"]) {
   }
 }
 
-/* Print to resume: printing swaps the whole site for a one-page resume. */
+/* Print to resume: printing from the browser's menu swaps the whole site for a vector copy of
+   Itesh's resume PDF (components/print/PrintResume; Ctrl/⌘+P prints the PDF itself). */
 @media print {
   @page {
     size: A4;
-    margin: 12mm 14mm;
+    margin: 0;
   }
   :root,
   :root[data-shift="night"] {
@@ -3850,77 +3851,13 @@ html[data-custom-cursor] :is(input, textarea, [contenteditable="true"]) {
     display: block !important;
   }
 }
-.print-resume {
-  font-family: var(--font-sans);
-  font-size: 9.6pt;
-  line-height: 1.38;
-  color: #0e0e10;
-}
-.print-resume .pr-header {
-  position: relative;
-}
-.print-resume .pr-logo {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 40pt;
-  width: auto;
-}
-.print-resume h1 {
-  font-family: var(--font-sans);
-  font-variation-settings: "wdth" 75;
-  font-weight: 820;
-  font-size: 26pt;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-.print-resume h2 {
-  font-family: var(--font-serif);
-  font-size: 13pt;
-  margin: 9pt 0 3pt;
-  padding-bottom: 2pt;
-  border-bottom: 1px solid #0e0e10;
-}
-.print-resume .pr-role {
-  font-family: var(--font-serif);
-  font-size: 13pt;
-  color: #7a2cff;
-}
-.print-resume .pr-contact {
-  color: #55555c;
-  margin-top: 2pt;
-}
-.print-resume .pr-item {
-  margin-bottom: 4pt;
-}
-.print-resume .pr-line {
-  display: flex;
-  gap: 4pt;
-}
-.print-resume .pr-line span {
-  margin-left: auto;
-  color: #55555c;
-}
-.print-resume ul {
-  margin: 1pt 0 0 12pt;
-  list-style: disc;
-}
-.print-resume .pr-compact {
-  margin-left: 12pt;
-}
-.print-resume .pr-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14pt;
-}
-.print-resume .pr-skill {
-  margin-bottom: 2pt;
-}
-.print-resume .pr-foot {
-  margin-top: 10pt;
-  color: #8e88a3;
-  font-size: 8pt;
+.print-resume img {
+  display: block;
+  /* The PDF's own page, edge to edge; a hair short of 297 mm so rounding never adds a blank page. */
+  width: 210mm;
+  height: 296.5mm;
+  object-fit: contain;
+  break-inside: avoid;
 }
 
 /* Arcee chat: typing dots and stickers popping in. */
